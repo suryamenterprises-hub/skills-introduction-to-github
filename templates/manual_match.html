@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Manual Invoice Matching</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Manual Invoice Matching</h1>
+        <div class="card mt-4">
+            <div class="card-header">
+                <h2>Unmatched PDFs</h2>
+            </div>
+            <div class="card-body">
+                {% for pdf in unmatched_pdfs %}
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <p>{{ pdf }}</p>
+                        </div>
+                        <div class="col-md-8">
+                            <form action="/perform_manual_match" method="post" class="form-inline">
+                                <input type="hidden" name="pdf_filename" value="{{ pdf }}">
+                                <div class="form-group mr-2">
+                                    <select name="invoice_number" class="form-control">
+                                        {% for invoice in unmatched_invoices %}
+                                            <option value="{{ invoice['Vch No.'] }}">{{ invoice['Vch No.'] }} - {{ invoice['Particular'] }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-success">Match</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
